@@ -1,0 +1,47 @@
+{%- assign tracks = site.data.music -%}
+{%- if tracks and tracks.size > 0 -%}
+<section class="music-box" id="music-box">
+  <div class="music-head">
+    <span class="music-title">音乐</span>
+    <span class="music-count">{{ tracks.size }} 首</span>
+  </div>
+  <ol class="music-list">
+    {%- for track in tracks -%}
+    <li class="music-row" data-index="{{ forloop.index0 }}"
+        data-src="{{ track.src | escape }}"
+        data-title="{{ track.title | escape }}"
+        data-artist="{{ track.artist | escape }}">
+      <button class="music-play" type="button" aria-label="播放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <span class="music-text">
+        <span class="music-name">{{ track.title | escape }}</span>
+        {%- if track.artist -%}<span class="music-artist">{{ track.artist | escape }}</span>{%- endif -%}
+      </span>
+      {%- if track.link -%}
+      <a class="music-link" href="{{ track.link | escape }}" target="_blank" rel="noopener">链接</a>
+      {%- endif -%}
+    </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+<div class="music-bar" id="music-bar" hidden>
+  <button class="music-bar-btn" id="music-bar-prev" type="button" aria-label="上一首">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+  </button>
+  <button class="music-bar-btn" id="music-bar-toggle" type="button" aria-label="播放/暂停">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <button class="music-bar-btn" id="music-bar-next" type="button" aria-label="下一首">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM14.5 12L6 18V6z"/></svg>
+  </button>
+  <span class="music-bar-title" id="music-bar-title"></span>
+  <input class="music-bar-seek" id="music-bar-seek" type="range" min="0" max="0" value="0" step="0.1" aria-label="进度">
+  <span class="music-bar-time" id="music-bar-time">0:00 / 0:00</span>
+  <button class="music-bar-btn music-bar-close" id="music-bar-close" type="button" aria-label="关闭播放器">×</button>
+</div>
+
+<audio id="music-audio" preload="none"></audio>
+<script src="{{ '/assets/music.js' | relative_url }}?v={{ site.assets_version }}"></script>
+{%- endif -%}
