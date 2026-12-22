@@ -3,8 +3,40 @@
 # 每首歌一个条目：
 #   - title: 歌名
 #     artist: 演出者（可选）
-#     src: 可直接播放的音频地址，例如 https://example.com/song.mp3
-#     link: 外链地址（可选，歌名旁边会显示「链接」）
+#     src: 音频地址（一般写 /assets/music/xxx.mp3）
+#     link: 外链地址（可选）
 #
 # 这个列表为空时，播放器不会出现在页面上。
-[]
+- title: Andromeda
+  artist: Ben Elson
+  src: /assets/music/ben-elson-andromeda.mp3
+- title: Chrome Dreams
+  artist: Ben Elson
+  src: /assets/music/ben-elson-chrome-dreams.mp3
+- title: Kicking It
+  artist: dyalla
+  src: /assets/music/dyalla-kicking-it.mp3
+- title: No Rush
+  artist: dyalla
+  src: /assets/music/dyalla-no-rush.mp3
+- title: Never Be Forgotten
+  artist: Ealot
+  src: /assets/music/ealot-never-be-forgotten.mp3
+- title: Bourbon Mist
+  artist: jobii,Loyae
+  src: /assets/music/jobii-loyae-bourbon-mist.mp3
+- title: M
+  artist: Lofive
+  src: /assets/music/lofive-m.mp3
+- title: Subtle Movement
+  artist: Loyae
+  src: /assets/music/loyae-subtle-movement.mp3
+- title: Borderworld
+  artist: Lupus Nocte
+  src: /assets/music/lupus-nocte-borderworld.mp3
+- title: Midnight City
+  artist: Pow
+  src: /assets/music/pow-midnight-city.mp3
+- title: Young World in My Heart (Inst.)
+  artist: Tim Hirst
+  src: /assets/music/tim-hirst-young-world-in-my-heart-inst.mp3
