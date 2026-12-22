@@ -13,8 +13,8 @@
     </button>
     <div class="pl-body" hidden>
       <div class="music-note">
-        {%- if site.data.music_note -%}
-        {{ site.data.music_note | markdownify }}
+        {%- if site.data.music_note and site.data.music_note.note -%}
+        {{ site.data.music_note.note | markdownify }}
         {%- else -%}
         <p>音乐播放器的说明文字还没写。</p>
         {%- endif -%}
