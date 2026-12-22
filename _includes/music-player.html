@@ -1,29 +1,48 @@
-{%- assign tracks = site.data.music -%}
-{%- if tracks and tracks.size > 0 -%}
+{%- assign playlists = site.data.music -%}
+{%- if playlists and playlists.size > 0 -%}
 <section class="music-box" id="music-box">
   <div class="music-head">
     <span class="music-title">音乐</span>
-    <span class="music-count">{{ tracks.size }} 首</span>
+    <span class="music-count">{{ playlists.size }} 个歌单</span>
   </div>
-  <ol class="music-list">
-    {%- for track in tracks -%}
-    <li class="music-row" data-index="{{ forloop.index0 }}"
-        data-src="{{ track.src | escape }}"
-        data-title="{{ track.title | escape }}"
-        data-artist="{{ track.artist | escape }}">
-      <button class="music-play" type="button" aria-label="播放">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-      </button>
-      <span class="music-text">
-        <span class="music-name">{{ track.title | escape }}</span>
-        {%- if track.artist -%}<span class="music-artist">{{ track.artist | escape }}</span>{%- endif -%}
-      </span>
-      {%- if track.link -%}
-      <a class="music-link" href="{{ track.link | escape }}" target="_blank" rel="noopener">链接</a>
-      {%- endif -%}
-    </li>
-    {%- endfor -%}
-  </ol>
+  {%- for pl in playlists -%}
+  <div class="pl" data-pl="{{ forloop.index0 }}">
+    <button class="pl-head" type="button" aria-expanded="false">
+      <span class="pl-arrow" aria-hidden="true">▸</span>
+      <span class="pl-name">{{ pl.name | escape }}</span>
+      <span class="pl-count">{{ pl.tracks.size }} 首</span>
+    </button>
+    <div class="pl-body" hidden>
+      <div class="pl-tools">
+        <button class="pl-shuffle" type="button" aria-pressed="false" title="随机播放本歌单">随机播放</button>
+      </div>
+      <ol class="music-list">
+        {%- for track in pl.tracks -%}
+        <li class="music-row"
+            data-src="{{ track.src | escape }}"
+            data-title="{{ track.title | escape }}"
+            data-artist="{{ track.artist | escape }}">
+          <span class="music-idx">{{ forloop.index }}</span>
+          <button class="music-play" type="button" aria-label="播放">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <span class="music-text">
+            <span class="music-name">{{ track.title | escape }}</span>
+            {%- if track.artist -%}<span class="music-artist">{{ track.artist | escape }}</span>{%- endif -%}
+          </span>
+          {%- if track.link -%}
+          <a class="music-link" href="{{ track.link | escape }}" target="_blank" rel="noopener">链接</a>
+          {%- endif -%}
+          <span class="music-order">
+            <button class="music-up" type="button" aria-label="上移" title="上移">↑</button>
+            <button class="music-down" type="button" aria-label="下移" title="下移">↓</button>
+          </span>
+        </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+  {%- endfor -%}
 </section>
 
 <div class="music-bar" id="music-bar" hidden>

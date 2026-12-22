@@ -251,29 +251,58 @@
   }
   /* 音乐播放器（/essays/） */
   .music-box { margin: 2.2rem 0 2.6rem; padding: 1rem 1.1rem; border: 1px solid #262628; border-radius: 10px; background: #111112; }
-  .music-head { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .5rem; }
+  .music-head { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; }
   .music-title { font-size: 1em; color: #f2f2f2; font-weight: 600; }
   .music-count { font-size: .78em; color: #7a7a7a; }
+
+  .pl { border-top: 1px solid #1e1e20; }
+  .pl:first-of-type { border-top: 0; }
+  .pl-head {
+    display: flex; align-items: center; gap: .5rem; width: 100%; padding: .55rem .1rem;
+    background: none; border: 0; color: #d8d8d8; cursor: pointer; text-align: left;
+    font: inherit; font-size: .93em;
+  }
+  .pl-head:hover { color: #fff; }
+  .pl-arrow { flex: none; width: 1em; color: #8a8a8a; transition: transform .15s ease; display: inline-block; }
+  .pl.open .pl-arrow { transform: rotate(90deg); }
+  .pl-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-count { flex: none; font-size: .78em; color: #7a7a7a; }
+
+  .pl-body { padding: 0 0 .6rem; }
+  .pl-tools { display: flex; justify-content: flex-end; margin: .1rem 0 .25rem; }
+  .pl-shuffle {
+    background: none; border: 1px solid #2f2f33; border-radius: 999px; padding: .12rem .7rem;
+    font-size: .74em; color: #9a9a9a; cursor: pointer;
+  }
+  .pl-shuffle:hover { color: #d8d8d8; border-color: #45454a; }
+  .pl-shuffle.on { color: #0c1410; background: #7fb0ff; border-color: #7fb0ff; }
+
   .music-list { list-style: none; margin: 0; padding: 0; }
-  .music-row { display: flex; align-items: center; gap: .7rem; padding: .45rem 0; border-top: 1px solid #1e1e20; }
-  .music-row:first-child { border-top: 0; }
+  .music-row { display: flex; align-items: center; gap: .55rem; padding: .32rem 0; }
+  .music-idx { flex: none; width: 1.3em; font-size: .76em; color: #6a6a6a; text-align: right; font-variant-numeric: tabular-nums; }
   .music-play {
-    flex: none; width: 30px; height: 30px; padding: 0; border-radius: 50%;
+    flex: none; width: 28px; height: 28px; padding: 0; border-radius: 50%;
     border: 1px solid #2f2f33; background: #1a1a1c; color: #cfcfcf; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .music-play:hover { background: #26262a; color: #fff; }
-  .music-play svg, .music-bar-btn svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+  .music-play svg, .music-bar-btn svg { width: 15px; height: 15px; fill: currentColor; display: block; }
   .music-play .ico-pause, .music-bar-btn .ico-pause { display: none; }
   .music-play.is-playing .ico-play, .music-bar-btn.is-playing .ico-play { display: none; }
   .music-play.is-playing .ico-pause, .music-bar-btn.is-playing .ico-pause { display: block; }
-  .music-text { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: .6rem; overflow: hidden; white-space: nowrap; }
-  .music-name { color: #d8d8d8; font-size: .95em; overflow: hidden; text-overflow: ellipsis; }
-  .music-artist { color: #7a7a7a; font-size: .82em; overflow: hidden; text-overflow: ellipsis; }
+  .music-text { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: .55rem; overflow: hidden; white-space: nowrap; }
+  .music-name { color: #d8d8d8; font-size: .92em; overflow: hidden; text-overflow: ellipsis; }
+  .music-artist { color: #7a7a7a; font-size: .8em; overflow: hidden; text-overflow: ellipsis; }
   .music-row.active .music-name { color: #ffffff; font-weight: 600; }
   .music-row.active .music-play { border-color: #4b4b50; color: #fff; }
   .music-link { font-size: .75em; color: #6f8fb8; text-decoration: none; flex: none; }
   .music-link:hover { color: #9cc4f5; }
+  .music-order { flex: none; display: inline-flex; gap: .1rem; }
+  .music-up, .music-down {
+    background: none; border: 0; color: #6f6f74; cursor: pointer; padding: 0 .22rem;
+    font-size: .82em; line-height: 1;
+  }
+  .music-up:hover, .music-down:hover { color: #e6e6e6; }
 
   .music-bar {
     position: fixed; left: 50%; transform: translateX(-50%); bottom: 1rem; z-index: 9998;
@@ -294,4 +323,5 @@
   @media (max-width: 560px) {
     .music-bar { gap: .4rem; padding: .5rem .6rem; }
     .music-bar-title { max-width: 26%; }
-  }</style>
+  }
+</style>
