@@ -1,6 +1,17 @@
 (function () {
+	if (window.__dshCommentsCleanup) { try { window.__dshCommentsCleanup(); } catch (error) {} }
+	window.__dshCommentsCleanup = null;
 	var root = document.getElementById('comments');
 	if (!root) return;
+	var __docListeners = [];
+	function onDoc(type, handler) {
+		document.addEventListener(type, handler);
+		__docListeners.push([type, handler]);
+	}
+	window.__dshCommentsCleanup = function () {
+		__docListeners.forEach(function (pair) { document.removeEventListener(pair[0], pair[1]); });
+		Array.prototype.slice.call(document.querySelectorAll('.quote-pick, .quote-back, .cm-quote-bar, #cm-box')).forEach(function (node) { node.remove(); });
+	};
 
 	var endpoint = root.getAttribute('data-endpoint');
 	var post = root.getAttribute('data-post') || window.location.pathname || '';
@@ -646,7 +657,7 @@
 
 	/* 选区变化后 220ms 再判断，避开拖选过程中的抖动 */
 	var selTimer = null;
-	document.addEventListener('selectionchange', function () {
+	onDoc('selectionchange', function () {
 		if (selTimer) window.clearTimeout(selTimer);
 		selTimer = window.setTimeout(function () {
 			var text = selectionText();
@@ -672,7 +683,7 @@
 		}, 220);
 	});
 
-	document.addEventListener('mousedown', function (event) {
+	onDoc('mousedown', function (event) {
 		if (event.target !== pick && !bar.contains(event.target)) hidePick();
 	});
 

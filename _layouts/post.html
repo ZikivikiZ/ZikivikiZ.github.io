@@ -60,6 +60,8 @@ layout: default
             background:linear-gradient(90deg,#4f8cff,#a06bff);transition:width .12s linear;"></div>
 <script>
 (function () {
+	if (window.__dshReadCleanup) { try { window.__dshReadCleanup(); } catch (error) {} }
+	window.__dshReadCleanup = null;
 	var bar = document.getElementById('read-progress');
 	if (!bar) return;
 	function update() {
@@ -71,6 +73,10 @@ layout: default
 	}
 	window.addEventListener('scroll', update, { passive: true });
 	window.addEventListener('resize', update);
+	window.__dshReadCleanup = function () {
+		window.removeEventListener('scroll', update);
+		window.removeEventListener('resize', update);
+	};
 	update();
 })();
 </script>

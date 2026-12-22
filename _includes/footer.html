@@ -4,6 +4,24 @@
     <p style="margin:0;font-size:.72em;color:#b8b8b8;letter-spacing:.02em;">© {{ site.time | date: '%Y' }} {{ site.title }}</p>
   </div>
 </footer>
+
+<div class="music-bar" id="music-bar" hidden>
+  <button class="music-bar-btn" id="music-bar-prev" type="button" aria-label="上一首">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+  </button>
+  <button class="music-bar-btn" id="music-bar-toggle" type="button" aria-label="播放/暂停">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <button class="music-bar-btn" id="music-bar-next" type="button" aria-label="下一首">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM14.5 12L6 18V6z"/></svg>
+  </button>
+  <span class="music-bar-title" id="music-bar-title"></span>
+  <input class="music-bar-seek" id="music-bar-seek" type="range" min="0" max="0" value="0" step="0.1" aria-label="进度">
+  <span class="music-bar-time" id="music-bar-time">0:00 / 0:00</span>
+  <button class="music-bar-btn music-bar-close" id="music-bar-close" type="button" aria-label="关闭播放器">×</button>
+</div>
+<audio id="music-audio" preload="none"></audio>
+
 <script src="{{ '/assets/quotes.js' | relative_url }}?v={{ site.assets_version }}"></script>
 <script>
 (function () {
@@ -14,3 +32,5 @@
   el.textContent = list[Math.floor(Math.random() * list.length)];
 })();
 </script>
+<script src="{{ '/assets/nav.js' | relative_url }}?v={{ site.assets_version }}"></script>
+<script src="{{ '/assets/music.js' | relative_url }}?v={{ site.assets_version }}"></script>
